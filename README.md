@@ -1,4 +1,4 @@
-# Meal prep tracker
+# Meal Prep
 
 Log what you cooked, how many portions it made, and tap **Eat one** each time you take a portion.
 Batches turn from green to red as they run down, and fridge batches warn you on day 3.

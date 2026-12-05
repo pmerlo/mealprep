@@ -1,6 +1,6 @@
 {
-  "name": "Meal prep tracker",
-  "short_name": "Meal prep",
+  "name": "Meal Prep",
+  "short_name": "Meal Prep",
   "description": "Track meal prep batches and how many portions are left.",
   "start_url": "/",
   "display": "standalone",

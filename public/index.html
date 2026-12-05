@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meal prep tracker</title>
+<title>Meal Prep</title>
 <meta name="description" content="Track meal prep batches and how many portions are left.">
 <meta name="theme-color" content="#EBEBEB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Meal prep">
+<meta name="apple-mobile-web-app-title" content="Meal Prep">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -44,10 +44,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:10
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Rethink Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 main{max-width:620px;margin:0 auto;padding:18px 14px calc(110px + env(safe-area-inset-bottom,0px))}
-h1{font-size:1.6rem;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:0 0 2px}
-.summary{margin:0 0 14px;color:var(--muted);font-size:.95rem}
-.summary b{color:var(--ink);font-weight:600}
-.sync{margin:-8px 0 14px;color:var(--muted);font-size:.82rem}
+h1{font-size:1.6rem;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:0 0 14px}
+.sync{margin:-6px 0 14px;color:var(--muted);font-size:.82rem}
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
@@ -140,7 +138,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 </head>
 <body>
 <section class="login" id="login" hidden>
-  <h1>Meal prep</h1>
+  <h1>Meal Prep</h1>
   <p>Enter the household password to see your batches.</p>
   <form id="loginForm" novalidate>
     <label class="field"><span>Password</span><input type="password" id="lPass" autocomplete="current-password" enterkeyhint="go"></label>
@@ -150,8 +148,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 </section>
 
 <main id="app">
-  <h1>Meal prep</h1>
-  <p class="summary" id="summary">Loading…</p>
+  <h1>Meal Prep</h1>
   <p class="sync" id="sync" hidden></p>
   <div class="controls" id="controls" hidden>
     <div class="chips" id="chips" role="group" aria-label="Filter by tag"></div>
@@ -327,11 +324,6 @@ function render(){
   const active=all.filter(b=>b.left>0), done=all.filter(b=>b.left<=0);
   const used=[...new Set(active.flatMap(b=>b.tags))].sort((a,b)=>a.localeCompare(b));
   if(activeTag&&!used.includes(activeTag))activeTag=null;
-
-  const sum=$('summary');sum.replaceChildren();
-  if(active.length){const p=active.reduce((s,b)=>s+b.left,0);
-    sum.append(el('b',{text:p+(p===1?' portion':' portions')}),' left in '+active.length+(active.length===1?' batch.':' batches.'));}
-  else sum.textContent='Nothing prepped right now.';
 
   $('controls').hidden=active.length<2&&!used.length;
   const chips=$('chips');chips.replaceChildren();
